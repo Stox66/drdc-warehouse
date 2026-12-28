@@ -127,7 +127,7 @@ const BOXP=[['Drive-thru','Drive-thru boxes, ready for pickup',['13A','12B','13B
 const bprog=c=>BOXP.find(g=>g[2].some(x=>x[2]===c))?.[0]||'Drive-thru',BNAME={};BOXP.forEach(g=>g[2].forEach(x=>BNAME[x[0]]=x[1]+', pallet '+x[2]));const GOAL=240;
 /* state */
 let S,who='';
-const API='https://script.google.com/macros/s/__DEPLOY__/exec',CK='drdc-w-cache',PK='drdc-w-pin',WK='drdc-w-name';
+const API='https://script.google.com/macros/s/AKfycbxKb7BjUhvhYFCEmYr2aqZmI5vRbatMqdRMoAHSyUuFoDqsnwdaIKOHqIpDf_45z4O1/exec',CK='drdc-w-cache',PK='drdc-w-pin',WK='drdc-w-name';
 const ls={get:k=>{try{return localStorage.getItem(k)}catch{return null}},set:(k,v)=>{try{v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch{}}};
 who=ls.get(WK)||'';let pin=ls.get(PK)||'',DOCS=null,BASE=[],SH=null,tag='',live=false,ORD=false,busy=false,again=false;S={items:{},lines:[],boxes:{},log:[]};
 async function api(action,x={}){const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({pin,action,...x})});if(!r.ok)throw Error('NET');const j=await r.json();if(j.error)throw Error(j.error);return j}
